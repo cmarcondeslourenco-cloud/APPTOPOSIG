@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="Tela">
+        <ListPreference
+            app:key="pref_theme_mode"
+            app:title="Configuração de tela"
+            app:summary="Escolha entre modo normal e modo dark"
+            app:entries="@array/modo_tela_entries"
+            app:entryValues="@array/modo_tela_values"
+            app:defaultValue="dark"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Mapa e camadas">
+
+    <SwitchPreferenceCompat
+        app:key="pref_filter_by_radius"
+        app:title="Filtrar camadas por raio (100 m)"
+        app:summary="Quando ligado, carrega apenas feições dentro de 100m da sua posição"
+        app:defaultValue="true" />
+
+    <EditTextPreference
+        app:key="pref_filter_radius_meters"
+        app:title="Raio do filtro (metros)"
+        app:summary="Raio, em metros, usado quando o filtro por raio estiver ligado"
+        app:dialogTitle="Raio do filtro (metros)"
+        app:defaultValue="100"
+        android:inputType="number" />
+
+    <EditTextPreference
+        app:key="pref_min_zoom_heavy_layers"
+        app:title="Zoom mínimo para camadas pesadas"
+        app:summary="Zoom abaixo do qual camadas muito pesadas (ex.: lotes) não são carregadas"
+        app:defaultValue="16"
+        android:inputType="numberDecimal" />
+
+    <SwitchPreferenceCompat
+        app:key="pref_filter_radius_precise"
+        app:title="Filtro de raio preciso (círculo×polígono)"
+        app:summary="Quando ligado, usa verificação precisa de interseção círculo×polígono. Mais preciso mas ligeiramente mais lento."
+        app:defaultValue="false" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

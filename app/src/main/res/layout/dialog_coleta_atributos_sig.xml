@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/textNomeCamada"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Camada Ativa: ..."
+        android:textStyle="bold"
+        android:textColor="#38BDF8"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Identificador da Feição:"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/edtIdFeicaoSig"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ex: ARV-01, POSTE-A2"
+        android:inputType="textCapCharacters" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Observações:"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/edtObsFeicaoSig"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Detalhes técnicos..."
+        android:inputType="textMultiLine"
+        android:minLines="2" />
+
+</LinearLayout>

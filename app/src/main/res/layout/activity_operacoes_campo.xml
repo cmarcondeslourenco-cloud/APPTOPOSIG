@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="OPERAÇÕES DE CAMPO" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Escolha o fluxo adequado. A coleta exige uma obra ativa e as leituras GNSS permanecem passivas." android:textColor="@color/text_secondary" android:textSize="15sp" />
+        <Button android:id="@+id/btnOperacaoColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:backgroundTint="@color/primary" android:text="Coleta de dados · Caderneta UTM" />
+        <Button android:id="@+id/btnOperacaoColetaSig" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:backgroundTint="@color/surface_elevated" android:text="Coleta SIG · Feições e atributos" />
+        <Button android:id="@+id/btnOperacaoAreas" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:backgroundTint="@color/surface_elevated" android:text="Áreas e delimitação · Abrir mapa" />
+        <Button android:id="@+id/btnOperacaoTerraplenagem" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:backgroundTint="@color/surface_elevated" android:text="Terraplenagem · Análise assistida" />
+        <Button android:id="@+id/btnOperacaoBaseRover" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:backgroundTint="@color/surface_elevated" android:text="Base / Rover · Perfil da obra" />
+        <Button android:id="@+id/btnVoltarOperacoes" style="@style/Widget.Topografia.Glass.Back" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="18dp" android:text="VOLTAR" />
+    </LinearLayout>
+</ScrollView>

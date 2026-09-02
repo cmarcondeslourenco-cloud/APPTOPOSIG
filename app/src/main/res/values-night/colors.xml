@@ -1,0 +1,28 @@
+<resources>
+    <!-- Modo dark: mantém o padrão Topo Field já validado no aparelho. -->
+    <color name="primary">#1D8CFF</color>
+    <color name="primary_dark">#0B3B72</color>
+    <color name="accent">#37D99A</color>
+    <color name="background">#08111F</color>
+    <color name="glass_surface">#13243A</color>
+    <color name="glass_surface_strong">#1A3049</color>
+    <color name="glass_border">#385977</color>
+    <color name="glass_primary">#2E90FF</color>
+    <color name="glass_primary_dark">#1465C0</color>
+    <color name="glass_neutral">#15283E</color>
+    <color name="assistant_primary">#737DFF</color>
+    <color name="assistant_primary_dark">#4E55C8</color>
+    <color name="text_dark">#EAF2FF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="surface">#101C2D</color>
+    <color name="surface_elevated">#17263A</color>
+    <color name="surface_border">#2D4260</color>
+    <color name="text_primary">#F4F8FF</color>
+    <color name="text_secondary">#B8C8DC</color>
+    <color name="on_primary">#F4F8FF</color>
+    <color name="status_success">#37D99A</color>
+    <color name="status_attention">#FFC247</color>
+    <color name="status_error">#FF6375</color>
+    <color name="status_info">#51B5FF</color>
+    <color name="light_blue_gov">#98E7ED</color>
+</resources>

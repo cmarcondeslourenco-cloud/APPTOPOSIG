@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_glass_secondary_button"
+    android:orientation="horizontal"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="6dp"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:id="@+id/tvGnssPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ROVER"
+        android:textColor="@color/text_secondary"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="12dp"
+        android:layout_marginHorizontal="8dp"
+        android:background="@color/outline" />
+
+    <TextView
+        android:id="@+id/tvGnssFix"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="● FIX"
+        android:textColor="@color/status_fix"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="12dp"
+        android:layout_marginHorizontal="8dp"
+        android:background="@color/outline" />
+
+    <TextView
+        android:id="@+id/tvGnssH"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="σH 0.012m"
+        android:textColor="@color/text_primary"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/tvGnssSat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="14 SAT"
+        android:textColor="@color/text_primary"
+        android:textSize="11sp" />
+</LinearLayout>

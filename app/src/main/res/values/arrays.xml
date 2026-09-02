@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="unidades_tempo">
+        <item>Segundos</item>
+        <item>Minutos</item>
+    </string-array>
+
+    <string-array name="modo_tela_entries">
+        <item>Modo normal</item>
+        <item>Modo dark</item>
+    </string-array>
+
+    <string-array name="modo_tela_values">
+        <item>normal</item>
+        <item>dark</item>
+    </string-array>
+
+    <string-array name="hemispheres">
+        <item>Sul (S)</item>
+        <item>Norte (N)</item>
+    </string-array>
+
+    <string-array name="datums_disponiveis">
+        <item>SIRGAS 2000 (Padrão Brasil)</item>
+        <item>SAD 69 (Clássico)</item>
+        <item>Plano Local / Topografia</item>
+        <item>WGS 84 (Global)</item>
+    </string-array>
+
+    <string-array name="zonas_utm_brasil">
+        <item>Zona 18 S</item>
+        <item>Zona 19 S</item>
+        <item>Zona 20 S</item>
+        <item>Zona 21 S</item>
+        <item>Zona 22 S (PR/SP/SC)</item>
+        <item>Zona 23 S</item>
+        <item>Zona 24 S</item>
+        <item>Zona 25 S</item>
+    </string-array>
+
+    <string-array name="sig_camadas">
+        <item>SIG LOTES</item>
+        <item>Postes / Rede Elétrica</item>
+        <item>Lotes / Cadastro Imobiliário</item>
+        <item>Árvores / Arborização Urbana</item>
+        <item>Bocas de Lobo / Drenagem</item>
+        <item>Hidrantes / Saneamento</item>
+        <item>Acessos / Meio-fio</item>
+    </string-array>
+
+    <string-array name="sig_condicoes">
+        <item>Ótimo / Novo</item>
+        <item>Bom / Operacional</item>
+        <item>Regular / Necessita Manutenção</item>
+        <item>Crítico / Danificado</item>
+        <item>Inexistente / Removido</item>
+    </string-array>
+
+    <string-array name="sig_uso_solo">
+        <item>Residencial</item>
+        <item>Comercial</item>
+        <item>Industrial</item>
+        <item>Misto (Res/Com)</item>
+        <item>Público / Institucional</item>
+        <item>Vago / Baldio</item>
+        <item>Lazer / Recreação</item>
+    </string-array>
+
+    <string-array name="sig_situacao_obra">
+        <item>Construído (Habite-se)</item>
+        <item>Em Obras / Reforma</item>
+        <item>Paralisada</item>
+        <item>Demolida / Ruínas</item>
+        <item>Terreno Limpo</item>
+    </string-array>
+</resources>

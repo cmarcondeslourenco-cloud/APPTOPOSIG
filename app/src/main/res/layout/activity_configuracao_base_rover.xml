@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+    android:background="#0B1220">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/txtTituloObra" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#7DD3FC" android:textStyle="bold" android:textSize="14sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="CONFIGURAR BASE E ROVER" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Fluxo assistido, offline e auditável" android:textColor="#94A3B8" android:textSize="14sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical" android:padding="14dp" android:background="#162033">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1 · SISTEMA DE COORDENADAS" android:textColor="#67E8F9" android:textStyle="bold" />
+            <Spinner android:id="@+id/spDatum" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" />
+            <Spinner android:id="@+id/spFuso" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical" android:padding="14dp" android:background="#162033">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2 · BASE DA OBRA" android:textColor="#67E8F9" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="NOME DO MARCO / BASE" android:textColor="#E2E8F0" android:textSize="12sp" android:textStyle="bold" />
+            <EditText android:id="@+id/edtNomeBase" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Ex.: BASE" android:textColorHint="#94A3B8" android:inputType="textCapCharacters" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="REDE DE BASES DA OBRA" android:textColor="#67E8F9" android:textSize="12sp" android:textStyle="bold" />
+            <Spinner android:id="@+id/spBaseCadastrada" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="4dp" />
+            <Button android:id="@+id/btnAtivarBaseCadastrada" android:layout_width="match_parent" android:layout_height="48dp" android:text="ATIVAR BASE SELECIONADA" android:backgroundTint="#0E7490" />
+            <Button android:id="@+id/btnImportarBasesTxt" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp" android:text="IMPORTAR BASES CONHECIDAS · TXT P/N/E/Z/CÓDIGO" android:backgroundTint="#334155" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="O TXT cadastra referências; não altera automaticamente a Base ativa nem o receptor." android:textColor="#CBD5E1" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="ALTURA DA ANTENA (m)" android:textColor="#FDE68A" android:textSize="12sp" android:textStyle="bold" />
+            <EditText android:id="@+id/edtAlturaAntena" android:layout_width="match_parent" android:layout_height="52dp" android:contentDescription="Altura vertical da antena acima do piquete, em metros" android:hint="Ex.: 1,360" android:textColorHint="#94A3B8" android:inputType="numberDecimal" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Meça do marco/piquete até o ponto de referência da antena." android:textColor="#CBD5E1" android:textSize="12sp" />
+            <RadioGroup android:id="@+id/rgMetodoBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <RadioButton android:id="@+id/rbMediaGnss" android:layout_width="match_parent" android:layout_height="48dp" android:checked="true" android:text="Média estatística GNSS" />
+                <RadioButton android:id="@+id/rbCoordenadaConhecida" android:layout_width="match_parent" android:layout_height="48dp" android:text="Coordenadas conhecidas UTM" />
+                <RadioButton android:id="@+id/rbOrigemLocal" android:layout_width="match_parent" android:layout_height="48dp" android:text="Sistema local: origem 0, 0, 0" />
+            </RadioGroup>
+            <Spinner android:id="@+id/spPerfilBase" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="4dp" />
+            <EditText android:id="@+id/edtCodigoBase" android:layout_width="match_parent" android:layout_height="48dp" android:hint="Código da Base (opcional)" android:inputType="textCapCharacters" />
+            <EditText android:id="@+id/edtIdBaseRtk" android:layout_width="match_parent" android:layout_height="48dp" android:text="0" android:hint="ID RTK da Base (0 a 4095)" android:inputType="number" />
+            <CheckBox android:id="@+id/chkArquivoBruto" android:layout_width="match_parent" android:layout_height="48dp" android:text="Registrar arquivo bruto da sessão" />
+            <Spinner android:id="@+id/spCanalUhf" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="4dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Perfil do RadioConfig: banda 25 kHz · Pacific Crest GMSK · porta externa 115200. RTCM3 MSM e NMEA Bluetooth 115200; GGA/RMC 1 Hz; GSA/GSV a cada 5 s." android:textColor="#CBD5E1" android:textSize="12sp" />
+            <CheckBox android:id="@+id/chkConfirmarPerfilRadio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Confirmo canal, frequência e perfil no receptor (o app não os transmite)" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="PERFIL GNSS OBSERVADO NO RECEPTOR" android:textColor="#67E8F9" android:textStyle="bold" />
+            <EditText android:id="@+id/edtModeloAntena" android:layout_width="match_parent" android:layout_height="48dp" android:text="GMXZENITH25" android:hint="Modelo da antena" android:inputType="textCapCharacters" />
+            <EditText android:id="@+id/edtModeloRadio" android:layout_width="match_parent" android:layout_height="48dp" android:text="Microhard nL400" android:hint="Modelo de rádio interno/externo" android:inputType="textCapSentences" />
+            <EditText android:id="@+id/edtMascaraElevacao" android:layout_width="match_parent" android:layout_height="48dp" android:text="15" android:hint="Máscara de elevação (graus)" android:inputType="number" />
+            <CheckBox android:id="@+id/chkGlonass" android:layout_width="match_parent" android:layout_height="40dp" android:checked="true" android:text="GLONASS habilitado no receptor" />
+            <CheckBox android:id="@+id/chkBeiDou" android:layout_width="match_parent" android:layout_height="40dp" android:checked="true" android:text="BeiDou habilitado no receptor" />
+            <CheckBox android:id="@+id/chkGalileo" android:layout_width="match_parent" android:layout_height="40dp" android:checked="true" android:text="Galileo habilitado no receptor" />
+            <CheckBox android:id="@+id/chkSbas" android:layout_width="match_parent" android:layout_height="40dp" android:text="SBAS habilitado no receptor" />
+            <Spinner android:id="@+id/spFrequenciaPosicao" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="4dp" />
+            <CheckBox android:id="@+id/chkPosProcessamento" android:layout_width="match_parent" android:layout_height="48dp" android:text="Registrar dados para pós-processamento" />
+            <Spinner android:id="@+id/spTaxaRegistroPp" android:layout_width="match_parent" android:layout_height="52dp" />
+            <Spinner android:id="@+id/spTipoArquivoPp" android:layout_width="match_parent" android:layout_height="52dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Registro PP e constelações são conferidos no receptor. O app somente mantém rastreabilidade da sessão." android:textColor="#CBD5E1" android:textSize="12sp" />
+            <LinearLayout android:id="@+id/cardCoordenadaManual" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <EditText android:id="@+id/edtNorteBase" android:layout_width="match_parent" android:layout_height="48dp" android:hint="Norte (m)" android:inputType="numberDecimal|numberSigned" />
+                <EditText android:id="@+id/edtEsteBase" android:layout_width="match_parent" android:layout_height="48dp" android:hint="Este (m)" android:inputType="numberDecimal|numberSigned" />
+                <EditText android:id="@+id/edtAltitudeBase" android:layout_width="match_parent" android:layout_height="48dp" android:hint="Altitude / Z (m)" android:inputType="numberDecimal|numberSigned" />
+            </LinearLayout>
+            <Spinner android:id="@+id/spReceptorBase" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" />
+            <Button android:id="@+id/btnConectarBase" android:layout_width="match_parent" android:layout_height="56dp" android:text="CONECTAR BASE E MEDIR" android:backgroundTint="#0369A1" />
+            <TextView android:id="@+id/txtEpocasBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:padding="12dp" android:text="ÉPOCAS DA BASE: 0/30 VÁLIDAS · AGUARDANDO GGA VÁLIDO" android:textColor="#FDE68A" android:background="#3F2A12" android:textStyle="bold" />
+            <LinearLayout android:id="@+id/cardMediaBaseEstavel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" android:padding="12dp" android:background="#12324A">
+                <TextView android:id="@+id/txtTituloMediaBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="REFERÊNCIA ESTÁVEL DA BASE · AGUARDANDO 30 ÉPOCAS" android:textColor="#7DD3FC" android:textStyle="bold" android:textSize="12sp" />
+                <TextView android:id="@+id/txtMediaNorteBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="N: —" android:textColor="#FFFFFF" android:textSize="17sp" android:textIsSelectable="true" />
+                <TextView android:id="@+id/txtMediaEsteBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="E: —" android:textColor="#FFFFFF" android:textSize="17sp" android:textIsSelectable="true" />
+                <TextView android:id="@+id/txtMediaAltitudeBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Z: —" android:textColor="#FFFFFF" android:textSize="17sp" android:textIsSelectable="true" />
+                <TextView android:id="@+id/txtQualidadeMediaBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Será preenchida uma única vez pela média válida." android:textColor="#BAE6FD" android:textSize="12sp" />
+            </LinearLayout>
+            <Button android:id="@+id/btnFixarBase" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="6dp" android:text="FIXAR BASE COM MÉDIA DE 30 ÉPOCAS" android:backgroundTint="#047857" />
+            <CheckBox android:id="@+id/chkConfirmarControlador" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Confirmo que a Base foi iniciada no controlador/receptor" />
+        </LinearLayout>
+        <TextView android:id="@+id/txtResumoBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="14dp" android:text="Aguardando configuração da Base." android:textColor="#E2E8F0" android:background="#172554" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical" android:padding="14dp" android:background="#162033">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="3 · ROVER E COLETA" android:textColor="#67E8F9" android:textStyle="bold" />
+            <Spinner android:id="@+id/spReceptorRover" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" />
+            <Button android:id="@+id/btnTestarNmeaRover" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="6dp" android:text="TESTAR NMEA DO ROVER (PASSIVO)" android:backgroundTint="#0E7490" />
+            <Button android:id="@+id/btnConectarRover" android:layout_width="match_parent" android:layout_height="56dp" android:text="CONECTAR ROVER" android:backgroundTint="#0369A1" />
+            <Button android:id="@+id/btnEntrarColeta" android:layout_width="match_parent" android:layout_height="62dp" android:layout_marginTop="8dp" android:text="ABRIR TELA DE COLETA" android:textStyle="bold" android:backgroundTint="#D97706" />
+        </LinearLayout>
+        <TextView android:id="@+id/txtStatusConexao" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="14dp" android:text="Sem conexão Bluetooth." android:textColor="#FDE68A" android:background="#3F2A12" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Segurança: o app não transmite comandos UHF/RTCM. Configure o rádio e inicie a Base no controlador homologado; o app registra e valida o fluxo do Rover." android:textColor="#CBD5E1" android:textSize="12sp" />
+        <Button android:id="@+id/btnVoltarConfiguracao" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:text="VOLTAR" />
+    </LinearLayout>
+</ScrollView>

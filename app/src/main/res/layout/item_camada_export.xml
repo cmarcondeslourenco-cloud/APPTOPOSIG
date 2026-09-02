@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:gravity="center_vertical"
+    android:layout_marginBottom="8dp"
+    android:background="#1E293B">
+
+    <TextView
+        android:id="@+id/txtNomeCamadaExport"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Nome da Camada"
+        android:textColor="#E2E8F0"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnExportGeoJson"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:text="GeoJSON"
+        android:textSize="10sp"
+        android:backgroundTint="#0284C7"
+        android:textColor="#FFFFFF"
+        android:layout_marginEnd="8dp" />
+
+    <Button
+        android:id="@+id/btnExportKml"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:text="KML"
+        android:textSize="10sp"
+        android:backgroundTint="#10B981"
+        android:textColor="#FFFFFF" />
+
+</LinearLayout>

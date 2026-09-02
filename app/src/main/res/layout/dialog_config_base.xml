@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Escolha o método de partida da BASE:"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="#005088"
+        android:layout_marginBottom="12dp" />
+
+    <RadioGroup
+        android:id="@+id/radioGroupBasePartida"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton
+            android:id="@+id/radioBaseAtual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Coletar Posição Atual (Autônomo)"
+            android:checked="true" />
+        <RadioButton
+            android:id="@+id/radioBaseManual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Inserir Coordenadas Conhecidas" />
+    </RadioGroup>
+
+    <LinearLayout
+        android:id="@+id/layoutCamposBase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginTop="10dp">
+
+        <EditText
+            android:id="@+id/editBaseN"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Norte - Y (m)"
+            android:inputType="numberDecimal|numberSigned" />
+        <EditText
+            android:id="@+id/editBaseE"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Este - X (m)"
+            android:inputType="numberDecimal|numberSigned" />
+        <EditText
+            android:id="@+id/editBaseZ"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Altitude - Z (m)"
+            android:inputType="numberDecimal|numberSigned" />
+    </LinearLayout>
+
+    <!-- Novos campos: Código e Épocas -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <EditText
+            android:id="@+id/editBaseCodigo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="CÓDIGO (ex: BASE)"
+            android:inputType="textCapCharacters"
+            android:text="BASE" />
+
+        <EditText
+            android:id="@+id/editBaseEpocas"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:hint="Épocas"
+            android:inputType="number"
+            android:text="1"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutConfigAntenaBase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:layout_marginTop="12dp"
+        android:background="#F1F5F9">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Configuração de Antena (Base)"
+            android:textStyle="bold"
+            android:textColor="#334155"
+            android:textSize="14sp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp">
+
+            <EditText
+                android:id="@+id/editAlturaAntenaBase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Altura da Antena (ex: 1.650)"
+                android:inputType="numberDecimal"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" metros "
+                android:textStyle="bold"
+                android:textColor="#475569"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

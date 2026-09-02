@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#40FFFFFF">
+    <item>
+        <layer-list>
+            <!-- 1. BASE: Azul com 7% de opacidade (93% de transparência -> Alpha 12) -->
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#12405BAF" />
+                    <corners android:radius="32dp" />
+                </shape>
+            </item>
+
+            <!-- 2. VOLUME: Sombra inferior ultra suave -->
+            <item android:top="15dp" android:left="4dp" android:right="4dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:startColor="@android:color/transparent"
+                        android:endColor="#0D000000"
+                        android:angle="270"
+                        android:type="linear" />
+                    <corners android:radius="32dp" />
+                </shape>
+            </item>
+
+            <!-- 3. REFLEXO SUPERIOR (Glaze) -->
+            <item android:bottom="45dp" android:left="6dp" android:right="6dp" android:top="2dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:startColor="#33FFFFFF"
+                        android:centerColor="#0DFFFFFF"
+                        android:endColor="@android:color/transparent"
+                        android:angle="270"
+                        android:type="linear" />
+                    <corners android:radius="32dp" />
+                </shape>
+            </item>
+
+            <!-- 4. BRILHO DE QUINA -->
+            <item android:top="1dp" android:left="1dp" android:right="1dp" android:bottom="1dp">
+                <shape android:shape="rectangle">
+                    <stroke
+                        android:width="1.2dp"
+                        android:color="@android:color/transparent" />
+                    <gradient
+                        android:startColor="#4DFFFFFF"
+                        android:centerColor="#05FFFFFF"
+                        android:endColor="@android:color/transparent"
+                        android:angle="135"
+                        android:type="linear" />
+                    <corners android:radius="31dp" />
+                </shape>
+            </item>
+
+            <!-- 5. CONTORNO EXTERNO (Sincronizado com preenchimento Alpha 12) -->
+            <item>
+                <shape android:shape="rectangle">
+                    <stroke
+                        android:width="1.5dp"
+                        android:color="#12405BAF" />
+                    <corners android:radius="32dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:gravity="center_vertical"
+    android:background="?android:attr/selectableItemBackground">
+
+    <CheckBox
+        android:id="@+id/cbVisibilidade"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checked="true" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="8dp">
+
+        <TextView
+            android:id="@+id/tvNomeCamada"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nome da Camada"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvTipoGeometria"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PONTO"
+            android:textSize="12sp"
+            android:textColor="#94A3B8" />
+    </LinearLayout>
+
+    <RadioButton
+        android:id="@+id/rbAtiva"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp" />
+
+    <!-- AÇÕES RÁPIDAS DA CAMADA -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/btnTabelaAtributos"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@android:drawable/ic_menu_agenda"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="#38BDF8"
+            android:contentDescription="Tabela" />
+
+        <ImageButton
+            android:id="@+id/btnToggleRaio"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@android:drawable/presence_online"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="#10B981"
+            android:contentDescription="Filtro Raio" />
+
+        <ImageButton
+            android:id="@+id/btnTogglePreenchimento"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="#FBBF24"
+            android:contentDescription="Preenchimento" />
+
+        <ImageButton
+            android:id="@+id/btnToggleBloqueio"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@android:drawable/ic_lock_lock"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="#F43F5E"
+            android:contentDescription="Bloquear" />
+
+    </LinearLayout>
+
+</LinearLayout>

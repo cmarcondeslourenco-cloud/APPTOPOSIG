@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Coletora GNSS RTK</string>
+    <string name="add_point">Adicionar ponto</string>
+    <string name="capture_gps">Capturar por GPS</string>
+    <string name="manual_entry">Inserir manualmente</string>
+    <string name="point_name">Nome do ponto</string>
+    <string name="latitude">Latitude</string>
+    <string name="longitude">Longitude</string>
+    <string name="elevation">Altitude (m)</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="no_points">Nenhum ponto cadastrado ainda. Toque em + para começar.</string>
+    <string name="view_map">Ver mapa</string>
+    <string name="export_csv">Exportar CSV</string>
+    <string name="calculate">Área e perímetro</string>
+    <string name="permission_needed">Permissão de localização é necessária para capturar pontos por GPS.</string>
+    <string name="divisao_sem_resultado">Informe os vértices e o percentual para calcular o apoio geométrico.</string>
+</resources>
