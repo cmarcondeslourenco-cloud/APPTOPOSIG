@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/textTitleTolerancias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Configurações de Tolerância"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintTop_toBottomOf="@id/textTitleTolerancias"
+        app:layout_constraintBottom_toTopOf="@id/bottomButtons"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:alignmentMode="alignMargins">
+
+            <!-- Épocas -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp"
+                    android:background="#F1F5F9">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ÉPOCAS (MÉDIA)" android:textSize="8sp" android:textStyle="bold" android:textColor="#64748B" />
+                    <EditText android:id="@+id/editEpochs" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:background="@android:color/transparent" android:textStyle="bold" android:textSize="14sp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- RMS -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchCheckPrecision" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="VERIFICAR RMS" android:textSize="9sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <EditText android:id="@+id/editLimitH" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="H (m)" android:textSize="12sp" android:inputType="numberDecimal" />
+                        <EditText android:id="@+id/editLimitV" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="V (m)" android:textSize="12sp" android:inputType="numberDecimal" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- GDOP -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchCheckGdop" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="VERIFICAR GDOP" android:textSize="9sp" android:textStyle="bold" />
+                    <EditText android:id="@+id/editLimitGdop" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Máx GDOP" android:textSize="12sp" android:inputType="numberDecimal" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Automação -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchColetaTempo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AUTO TEMPO" android:textSize="9sp" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <EditText android:id="@+id/editIntervaloTempo" android:layout_width="60dp" android:layout_height="wrap_content" android:hint="T" android:textSize="12sp" android:inputType="number" />
+                        <Spinner android:id="@+id/spinnerUnidadeTempo" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/unidades_tempo" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </GridLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <Button
+            android:id="@+id/btnVoltarTela"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Voltar"
+            android:textSize="9sp"
+            android:backgroundTint="#666666"
+            app:icon="@android:drawable/ic_menu_revert"
+            app:iconPadding="4dp"
+            app:iconSize="12dp" />
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+        <Button
+            android:id="@+id/btnSalvarTolerancias"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Salvar"
+            android:textSize="9sp"
+            android:backgroundTint="#1B5E20"
+            app:icon="@android:drawable/ic_menu_save"
+            app:iconPadding="4dp"
+            app:iconSize="12dp" />
+    </LinearLayout>
+
+    <!-- Hidden views needed for IDs consistency -->
+    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchCheckMean" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+    <EditText android:id="@+id/editMeanLimitH" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+    <EditText android:id="@+id/editMeanLimitV" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchColetaDist" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+    <EditText android:id="@+id/editIntervaloDist" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

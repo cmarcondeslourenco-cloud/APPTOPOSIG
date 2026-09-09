@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:resizeable="true"
+        android:smallScreens="true"
+        android:xlargeScreens="true" />
+
+    <application
+        android:name=".TopografiaApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Topografia"
+        android:requestLegacyExternalStorage="true"
+        tools:targetApi="31">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${mapsApiKey}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".SigActivity" android:exported="false" />
+
+        <activity android:name=".LevantamentoTopograficoActivity" android:exported="false" />
+        <activity android:name=".ObraTopograficaActivity" android:exported="false" />
+        <activity android:name=".ColetaPorVozActivity" android:exported="false" />
+        <activity android:name=".TerraplenagemActivity" android:exported="false" />
+        <activity android:name=".DivisaoAreasActivity" android:exported="false" />
+
+        <activity android:name=".OperacoesCampoActivity" android:exported="false" />
+        <activity android:name=".MapaOperacionalActivity" android:exported="false" />
+        <activity android:name=".UnifiedMapActivity" android:exported="false" />
+        <activity android:name=".MapActivity" android:exported="false" />
+
+        <activity
+            android:name=".AssistenteOperacionalActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".ColetaSigActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ColetaDadosActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CadernetaObraActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PlanilhaSigActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".VisorOfflineActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ConfiguracaoBaseRoverActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RedeGeodesicaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ListaCodigosActivity"
+            android:exported="false"
+            android:screenOrientation="behind" />
+
+    </application>
+
+</manifest>

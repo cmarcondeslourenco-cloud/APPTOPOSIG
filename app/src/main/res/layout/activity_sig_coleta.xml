@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardFontePosicao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="#1E293B"
+            app:cardCornerRadius="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FONTE DE POSICIONAMENTO"
+                    android:textColor="#38BDF8"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgFonteGps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <RadioButton
+                        android:id="@+id/rbZenithRtk"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Rover GNSS Bluetooth"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp"
+                        android:checked="true" />
+
+                    <RadioButton
+                        android:id="@+id/rbGpsInterno"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="GPS Celular (Métrico)"
+                        android:textColor="#10B981"
+                        android:textSize="11sp" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/txtInfoPrecisao"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Aguardando posição real do receptor"
+                    android:textColor="#4ADE80"
+                    android:textSize="12sp"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Camada Alvo:"
+            android:textColor="#94A3B8"
+            android:textSize="12sp" />
+
+        <Spinner
+            android:id="@+id/spCamadasSig"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="#1E293B"
+            android:layout_marginBottom="12dp" />
+
+        <!-- CAMPOS GENÉRICOS (PODEM SER OCULTADOS) -->
+        <LinearLayout
+            android:id="@+id/layoutAtributosGenericos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Identificador / Código do Ativo:"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/edtCodigoAtivo"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#1E293B"
+                android:textColor="#FFFFFF"
+                android:padding="8dp"
+                android:hint="Ex: POSTE-4092 / LOTE-12B"
+                android:textColorHint="#64748B"
+                android:inputType="text"
+                android:importantForAutofill="no"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Estado / Condição:"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/spCondicaoAtivo"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#1E293B"
+                android:layout_marginBottom="12dp" />
+        </LinearLayout>
+
+        <!-- CONTAINER PARA ATRIBUTOS DINÂMICOS DA CAMADA -->
+        <LinearLayout
+            android:id="@+id/containerAtributosDinamicos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E293B"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/txtTituloCamadaDinamica"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ATRIBUTOS DA CAMADA"
+                android:textColor="#38BDF8"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Campos serão injetados aqui via código -->
+            <LinearLayout
+                android:id="@+id/layoutCamposDinamicos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutObservacoes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Observações Técnicas:"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/edtObservacao"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="#1E293B"
+                android:textColor="#FFFFFF"
+                android:padding="8dp"
+                android:gravity="top"
+                android:hint="Descreva anomalias ou detalhes do local..."
+                android:textColorHint="#64748B"
+                android:inputType="textMultiLine"
+                android:importantForAutofill="no"
+                android:layout_marginBottom="16dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSalvarFeicao"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="📍 SALVAR FEIÇÃO SIG &amp; ATRIBUTOS"
+            android:backgroundTint="#0284C7"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnVoltarColetaSig"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CANCELAR / VOLTAR"
+            android:textColor="#94A3B8" />
+    </LinearLayout>
+</ScrollView>

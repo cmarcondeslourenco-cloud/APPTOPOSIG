@@ -1,0 +1,107 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    // O namespace permanece compatível com os fontes legados; a migração de pacote
+    // será feita em uma etapa dedicada, com atualização de testes e dados persistidos.
+    namespace = "com.example.topografia"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "br.com.topogeopro.coletoragnss"
+        minSdk = 23
+        targetSdk = 34
+        versionCode = 8
+        versionName = "1.2.0-field"
+
+        Properties properties = new Properties()
+        if (project.rootProject.file('local.properties').exists()) {
+            properties.load(project.rootProject.file('local.properties').newDataInputStream())
+        }
+        manifestPlaceholders = [mapsApiKey: properties.getProperty('MAPS_API_KEY', "MISSING_KEY")]
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".auditoria"
+            versionNameSuffix "-auditoria-20260909"
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+
+    buildFeatures {
+        viewBinding = true
+        compose true
+    }
+
+    // Testes locais executam na JVM, sem framework Android real. Métodos como
+    // android.util.Log.i(...) retornam o valor padrão do tipo (0 para int),
+    // preservando o comportamento produtivo e permitindo validar a lógica pura.
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    applicationVariants.all { variant ->
+        if (variant.name == "debug") {
+            variant.assembleProvider.configure {
+                doLast {
+                    def sourceFile = file("${buildDir}/outputs/apk/debug/app-debug.apk")
+                    def targetDir = file("${buildDir}/outputs/apk/debug")
+                    if (sourceFile.exists()) {
+                        copy {
+                            from sourceFile
+                            into targetDir
+                            rename { String fileName -> "Coletora_GNSS_RTK.apk" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("com.google.code.gson:gson:2.10.1")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.cardview:cardview:1.0.0")
+    implementation("com.google.maps.android:android-maps-utils:3.8.2")
+    implementation("androidx.preference:preference-ktx:1.2.0")
+    implementation("com.google.maps.android:maps-compose:4.4.1")
+
+    // Design system e entrada Compose; telas XML permanecem compatíveis durante a migração.
+    def composeBom = platform("androidx.compose:compose-bom:2024.06.00")
+    implementation(composeBom)
+    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.2")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // Suporte a Projeções e Geometria
+    implementation("org.osgeo:proj4j:0.1.0")
+    
+    // Dependências para testes unitários
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlin:kotlin-test:1.9.24")
+}

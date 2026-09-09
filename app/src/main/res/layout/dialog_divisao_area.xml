@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Divisão de Lote / Área"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Área Alvo (m²)"
+        android:textSize="12sp"/>
+    <EditText
+        android:id="@+id/editAreaAlvoCogo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ex: 500.0"
+        android:inputType="numberDecimal"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ponto de Início (Vértice)"
+        android:textSize="12sp"/>
+    <Spinner
+        android:id="@+id/spinnerVerticeCogo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Método"
+        android:textSize="12sp"/>
+    <RadioGroup
+        android:id="@+id/rgMetodoCogo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/rbParalelaCogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Linha Paralela à Face"
+            android:checked="true"/>
+        <RadioButton
+            android:id="@+id/rbAzimuteCogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Azimute / Irradiação"
+            android:visibility="gone"/>
+    </RadioGroup>
+
+</LinearLayout>

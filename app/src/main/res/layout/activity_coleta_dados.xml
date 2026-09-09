@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_topo_workspace">
+
+    <ScrollView
+        android:id="@+id/scrollColetaDados"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/barraSalvarColetaDados"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <Button android:id="@+id/btnVoltarColetaDados" style="@style/Widget.Topografia.Glass.Neutral" android:layout_width="56dp" android:layout_height="48dp" android:contentDescription="Voltar à área de levantamento" android:text="‹" android:textSize="24sp" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="COLETA OPERACIONAL" android:textColor="@color/accent" android:textSize="12sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/txtObraColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="20sp" android:textStyle="bold" />
+                </LinearLayout>
+                <TextView android:id="@+id/txtNumeroColetaDados" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#164E63" android:padding="12dp" android:textColor="#CFFAFE" android:textSize="18sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal" android:weightSum="4">
+                <TextView android:id="@+id/txtBluetoothColetaDados" style="@style/ColetaStatusCard" android:layout_weight="1" android:text="Bluetooth\nDesconectado" />
+                <TextView android:id="@+id/txtFonteColetaDados" style="@style/ColetaStatusCard" android:layout_weight="1" android:text="Fonte\nNão informada" />
+                <TextView android:id="@+id/txtSolucaoColetaDados" style="@style/ColetaStatusCard" android:layout_weight="1" android:text="Solução\nNão informada" />
+                <TextView android:id="@+id/txtIdadeColetaDados" style="@style/ColetaStatusCard" android:layout_weight="1" android:text="Idade\nNão informada" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/txtQualidadeColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:padding="12dp" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/txtPosicaoGeoColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_glass_input" android:padding="10dp" android:textColor="@color/text_primary" android:textSize="13sp" />
+            <TextView android:id="@+id/txtPosicaoUtmColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glass_input" android:paddingHorizontal="10dp" android:paddingVertical="6dp" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/txtSrcColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glass_input" android:paddingHorizontal="10dp" android:paddingBottom="10dp" android:textColor="@color/text_secondary" android:textSize="12sp" />
+
+            <RadioGroup android:id="@+id/rgFonteColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <RadioButton android:id="@+id/rbRoverColetaDados" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:checked="true" android:text="Rover passivo" android:textColor="@color/text_primary" />
+                <RadioButton android:id="@+id/rbManualColetaDados" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="MANUAL UTM" android:textColor="@color/status_attention" android:textStyle="bold" />
+            </RadioGroup>
+
+            <LinearLayout android:id="@+id/cardCoordenadaManualColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/edtNorteColetaDados" style="@style/ColetaField" android:layout_width="0dp" android:layout_weight="1" android:hint="Norte (m)" android:inputType="numberDecimal|numberSigned" />
+                <EditText android:id="@+id/edtEsteColetaDados" style="@style/ColetaField" android:layout_width="0dp" android:layout_marginStart="4dp" android:layout_weight="1" android:hint="Este (m)" android:inputType="numberDecimal|numberSigned" />
+                <EditText android:id="@+id/edtCotaColetaDados" style="@style/ColetaField" android:layout_width="0dp" android:layout_marginStart="4dp" android:layout_weight="0.75" android:hint="Cota (m)" android:inputType="numberDecimal|numberSigned" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+                <AutoCompleteTextView android:id="@+id/edtCodigoColetaDados" style="@style/ColetaField" android:layout_width="0dp" android:layout_weight="1" android:hint="Código *" android:inputType="textCapCharacters" />
+                <Spinner android:id="@+id/spCamadaColetaDados" android:layout_width="0dp" android:layout_height="52dp" android:layout_marginStart="4dp" android:layout_weight="1" android:background="@drawable/bg_glass_input" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+                <EditText android:id="@+id/edtAlturaColetaDados" style="@style/ColetaField" android:layout_width="0dp" android:layout_weight="1" android:hint="Altura bastão/antena (m) *" android:inputType="numberDecimal" />
+                <EditText android:id="@+id/edtOperadorColetaDados" style="@style/ColetaField" android:layout_width="0dp" android:layout_marginStart="4dp" android:layout_weight="1" android:hint="Operador *" android:inputType="textCapWords" />
+            </LinearLayout>
+
+            <EditText android:id="@+id/edtObservacaoColetaDados" style="@style/ColetaField" android:layout_width="match_parent" android:layout_height="64dp" android:layout_marginTop="4dp" android:gravity="top" android:hint="Descrição / observação" android:inputType="textCapSentences|textMultiLine" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="PRÉVIA DO REGISTRO" android:textColor="@color/text_secondary" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/txtPreviaColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:background="@drawable/bg_glass_input" android:padding="10dp" android:textColor="@color/text_primary" android:textSize="12sp" />
+
+            <Button android:id="@+id/btnAssistenteColetaDados" style="@style/Widget.Topografia.Glass.Assistant" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" android:contentDescription="Abrir Assistente IA para a coleta atual" android:text="ASSISTENTE IA · REVISAR COLETA" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                <Button android:id="@+id/btnPausarColetaDados" style="@style/Widget.Topografia.Glass.Secondary" android:layout_width="0dp" android:layout_height="52dp" android:layout_marginEnd="3dp" android:layout_weight="1" android:text="Pausar leitura" android:textSize="11sp" />
+                <Button android:id="@+id/btnCadernetaColetaDados" style="@style/Widget.Topografia.Glass.Secondary" android:layout_width="0dp" android:layout_height="52dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:text="Caderneta" android:textSize="11sp" />
+                <Button android:id="@+id/btnAbrirMapaColetaDados" style="@style/Widget.Topografia.Glass.Secondary" android:layout_width="0dp" android:layout_height="52dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:text="Mapa / locação" android:textSize="11sp" />
+                <Button android:id="@+id/btnBaseRoverColetaDados" style="@style/Widget.Topografia.Glass.Secondary" android:layout_width="0dp" android:layout_height="52dp" android:layout_marginStart="3dp" android:layout_weight="1" android:text="Base / Rover" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout android:id="@+id/barraSalvarColetaDados" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@drawable/bg_glass_input" android:orientation="vertical" android:padding="10dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <TextView android:id="@+id/txtMotivoSalvarColetaDados" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <Button android:id="@+id/btnSalvarColetaDados" style="@style/Widget.Topografia.Glass.Primary" android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="4dp" android:text="REVISAR E SALVAR PONTO" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

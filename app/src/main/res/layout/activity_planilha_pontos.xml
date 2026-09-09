@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="#005088"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Planilha de Pontos"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <Button
+            android:id="@+id/btnImportarTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Importar"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#11CAA0"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnExportarTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Exportar"
+            android:backgroundTint="#FFB300"
+            android:textColor="#000000"/>
+        <Button android:id="@+id/btnVisorImportado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Visor" android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <!-- BARRA DE BUSCA E FILTRO -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#F1F5F9"
+        android:gravity="center_vertical">
+
+        <EditText
+            android:id="@+id/editBuscaPlanilha"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Buscar ponto..."
+            android:textSize="14sp"
+            android:background="@android:drawable/edit_text"
+            android:padding="8dp"/>
+
+        <ImageButton
+            android:id="@+id/btnFiltroPlanilha"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_search"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_marginStart="8dp"
+            android:contentDescription="Filtrar por código"/>
+
+        <Button
+            android:id="@+id/btnExportarKml"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="KML"
+            android:textSize="10sp"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="#1976D2" />
+
+        <Button
+            android:id="@+id/btnEdicaoMassa"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="EDITAR"
+            android:textSize="10sp"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="#607D8B" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#E2E8F0"
+        android:padding="8dp"
+        android:orientation="horizontal">
+        <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="Ponto" android:textStyle="bold" android:textColor="#000"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Norte (Y)" android:textStyle="bold" android:textColor="#000"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Este (X)" android:textStyle="bold" android:textColor="#000"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="0.8" android:text="Elev. (Z)" android:textStyle="bold" android:textColor="#1B5E20"/>
+        <TextView android:layout_width="50dp" android:layout_height="wrap_content" android:text="Cód" android:textStyle="bold" android:textColor="#000"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerPlanilha"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnVoltarTela"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:text="Voltar"
+        android:textSize="10sp"
+        android:backgroundTint="#666666"
+        app:icon="@android:drawable/ic_menu_revert"
+        app:iconPadding="4dp"
+        app:iconSize="14dp"
+        android:paddingHorizontal="8dp"
+        android:layout_margin="8dp" />
+
+</LinearLayout>

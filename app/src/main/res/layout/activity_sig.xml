@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!-- Header Compacto -->
+    <LinearLayout
+        android:id="@+id/headerSig"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btnVoltarSig"
+            style="@style/Widget.Topografia.Glass.Neutral"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="VOLTAR"
+            android:textAllCaps="true"
+            android:textSize="9sp"
+            app:icon="@android:drawable/ic_menu_revert"
+            app:iconSize="12dp"
+            app:iconTint="@color/text_secondary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingHorizontal="8dp"
+            android:text="SIG OPERACIONAL"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchVozSig"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="VOZ"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
+
+        <ImageButton
+            android:id="@+id/btnAssistenteSig"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="IA"
+            android:src="@android:drawable/ic_menu_help"
+            app:tint="@color/assistant" />
+
+        <Button
+            android:id="@+id/btnAbaProjetosSig"
+            style="@style/Widget.Topografia.Glass.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:paddingHorizontal="12dp"
+            android:text="PROJETOS"
+            android:textSize="11sp" />
+
+        <ImageButton
+            android:id="@+id/btnMenuSig"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menu"
+            android:src="@android:drawable/ic_menu_more"
+            app:tint="@color/text_primary" />
+    </LinearLayout>
+
+    <!-- Área Principal (Mapa/Projetos) -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPagerSig"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerSig" />
+
+    <!-- Overlay de Status GNSS Discreto -->
+    <include
+        layout="@layout/view_gnss_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

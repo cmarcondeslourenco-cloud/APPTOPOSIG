@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="12dp">
+
+    <!-- Input Section (Left) -->
+    <LinearLayout
+        android:id="@+id/leftPanelCodigos"
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/textTitleCodigos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Biblioteca de Códigos"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#0F172A" />
+
+        <LinearLayout
+            android:id="@+id/layoutInputCodigo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="8dp"
+            android:elevation="2dp"
+            android:layout_marginTop="16dp">
+
+            <EditText
+                android:id="@+id/editNovoCodigo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Novo Código"
+                android:inputType="textCapCharacters"
+                android:background="@android:color/transparent"
+                android:padding="8dp"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnAdicionarCodigoManual"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ADICIONAR"
+                android:textSize="11sp"
+                android:backgroundTint="#0284C7"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnImportarCodigosTxt"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="📥 IMPORTAR TXT"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#475569"
+            android:layout_marginTop="16dp" />
+
+        <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnVoltarTela"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:text="Voltar"
+            android:textSize="9sp"
+            android:backgroundTint="#666666"
+            app:icon="@android:drawable/ic_menu_revert"
+            app:iconPadding="4dp"
+            app:iconSize="12dp"
+            android:paddingHorizontal="8dp" />
+    </LinearLayout>
+
+    <!-- List Section (Right) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toEndOf="@id/leftPanelCodigos"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/textListaAtivos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Códigos Ativos"
+            android:textStyle="bold"
+            android:textColor="#334155"
+            android:textSize="14sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerCodigos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#FFFFFF"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <!-- Hidden for ID consistency -->
+    <TextView android:id="@+id/textSubtitleCodigos" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- Cabeçalho Operacional Reutilizável -->
+    <include
+        layout="@layout/view_header_operacional"
+        android:id="@+id/topoHeader" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- SEÇÃO 1: CONFIGURAÇÃO -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1 · PREPARAÇÃO E SETUP"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1" />
+
+            <Button
+                android:id="@+id/btnTopoBaseRover"
+                style="@style/Widget.Topografia.Glass.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="8dp"
+                android:text="CONFIGURAR BASE / ROVER" />
+
+            <!-- SEÇÃO 2: TRABALHO -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="2 · OPERAÇÃO DE CAMPO"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1" />
+
+            <Button
+                android:id="@+id/btnTopoMapa"
+                style="@style/Widget.Topografia.Glass.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="8dp"
+                android:text="MAPA OPERACIONAL" />
+
+            <Button
+                android:id="@+id/btnTopoColetar"
+                style="@style/Widget.Topografia.Glass.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:text="INICIAR COLETA RASTREÁVEL" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnTopoPontoManual"
+                    style="@style/Widget.Topografia.Glass.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="Ponto manual"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnTopoColetaVoz"
+                    style="@style/Widget.Topografia.Glass.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="Coleta por voz"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- SEÇÃO 3: DADOS -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="3 · DADOS E CADERNETA"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:columnCount="2"
+                android:alignmentMode="alignMargins">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnTopoCaderneta"
+                    style="@style/Widget.Topografia.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:text="Caderneta\nP-N-E-Z" android:gravity="center" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="13sp" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnTopoVisorOffline"
+                    style="@style/Widget.Topografia.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="80dp"
+                    android:layout_columnWeight="1">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:text="Visor\nOffline" android:gravity="center" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="13sp" />
+                </com.google.android.material.card.MaterialCardView>
+            </GridLayout>
+
+            <Button
+                android:id="@+id/btnTopoAssistente"
+                style="@style/Widget.Topografia.Glass.Assistant"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp"
+                android:text="Planejar com IA" />
+
+            <Button
+                android:id="@+id/btnTopoVoltar"
+                style="@style/Widget.Topografia.Glass.Neutral"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:text="FECHAR" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+

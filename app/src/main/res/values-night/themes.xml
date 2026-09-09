@@ -1,0 +1,23 @@
+<resources>
+    <style name="Theme.Topografia" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_variant</item>
+        <item name="colorSecondary">@color/assistant</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:colorControlActivated">@color/status_fix</item>
+        <item name="buttonStyle">@style/Widget.Topografia.Button</item>
+        <item name="materialButtonStyle">@style/Widget.Topografia.MaterialButton</item>
+        <item name="tabStyle">@style/Widget.Topografia.Tab</item>
+    </style>
+
+</resources>

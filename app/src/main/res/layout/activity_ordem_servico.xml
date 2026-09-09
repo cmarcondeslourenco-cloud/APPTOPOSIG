@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ordens de Serviço de Terraplenagem"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- PAINEL DE LOGÍSTICA E BALANÇO -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#E3F2FD"
+        android:layout_marginBottom="16dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Balanço de Massas do Trecho"
+                android:textStyle="bold"
+                android:textColor="#1565C0"/>
+            <TextView
+                android:id="@+id/txtSaldoMassaLogistica"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Saldo: --- m³ solto"
+                android:textSize="18sp"
+                android:layout_marginTop="4dp"/>
+            <TextView
+                android:id="@+id/txtRecomendacaoLogistica"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Aguardando dados de cubação..."
+                android:textSize="12sp"
+                android:textColor="#1565C0"/>
+            <Button
+                android:id="@+id/btnExportarProducao"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Exportar Produção (CSV)"
+                android:layout_marginTop="8dp"
+                android:layout_gravity="end"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- NOVA OS CARD -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="2dp"
+        android:layout_marginBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nova Ordem de Serviço"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/editOsMaquina"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Máquina (ex: Motoniveladora 01)"
+                android:inputType="textCapCharacters"/>
+
+            <EditText
+                android:id="@+id/editOsOperador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Operador"
+                android:inputType="textPersonName"/>
+
+            <Spinner
+                android:id="@+id/spinnerOsAtividade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:contentDescription="Atividade"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <EditText
+                    android:id="@+id/editOsEstacaInicial"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Estaca Inicial"
+                    android:inputType="numberDecimal"/>
+                <EditText
+                    android:id="@+id/editOsEstacaFinal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Estaca Final"
+                    android:inputType="numberDecimal"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnCriarOs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Emitir Ordem de Serviço"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/primary"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tarefas em Execução"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerOs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"/>
+
+    <Button
+        android:id="@+id/btnVoltarOs"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Voltar"
+        android:layout_marginTop="8dp"/>
+
+</LinearLayout>

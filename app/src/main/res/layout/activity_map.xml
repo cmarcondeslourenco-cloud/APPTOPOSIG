@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <FrameLayout
+        android:id="@+id/mapContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E2E8F0">
+
+        <com.example.topografia.PlotView
+            android:id="@+id/plotView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#FFFFFF" />
+    </FrameLayout>
+
+    <!-- Top Status Panel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="12dp"
+        android:padding="10dp"
+        android:background="@drawable/bg_painel_flutuante"
+        android:elevation="4dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/txtTituloMapa"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="MAPA"
+            android:textColor="#334155"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/txtSubtituloMapa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Modo de trabalho"
+            android:textColor="#64748B"
+            android:textSize="11sp"
+            android:layout_marginEnd="8dp" />
+
+        <TextView
+            android:id="@+id/txtStatusRtk"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Aguardando GNSS..."
+            android:textColor="#334155"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtSatsResumo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="G:0 | A:0 | B:0"
+            android:textColor="#475569"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <!-- Map Controls (Center, Layers) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="12dp">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabCenter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:src="@android:drawable/ic_menu_mylocation"
+            app:fabSize="mini"
+            app:backgroundTint="#FFFFFF"
+            android:contentDescription="Centralizar" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabZoomInMap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:src="@android:drawable/ic_input_add"
+            app:fabSize="mini"
+            app:backgroundTint="#FFFFFF"
+            android:contentDescription="Zoom In" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabZoomOutMap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:src="@android:drawable/ic_input_delete"
+            app:fabSize="mini"
+            app:backgroundTint="#FFFFFF"
+            android:contentDescription="Zoom Out" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabLayer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:src="@android:drawable/ic_menu_mapmode"
+            app:fabSize="mini"
+            app:backgroundTint="#FFFFFF"
+            android:contentDescription="Camadas" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabModoTrabalho"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/ic_menu_compass"
+            app:fabSize="mini"
+            app:backgroundTint="#FFB300"
+            android:contentDescription="Modo de Trabalho" />
+    </LinearLayout>
+
+    <!-- Bottom Collection Panel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/bg_bottom_panel"
+        android:elevation="12dp"
+        android:padding="12dp">
+
+        <!-- Coordinates Info -->
+        <TextView
+            android:id="@+id/txtCoordsMapa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="N: --- | E: --- | Z: ---"
+            android:textColor="#1B5E20"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Inputs: Point and Pole Height -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="#F1F5F9"
+                android:backgroundTint="#E2E8F0"
+                android:padding="6dp"
+                android:layout_marginEnd="4dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nº PONTO"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:textColor="#64748B" />
+                <EditText
+                    android:id="@+id/editNomePontoMapa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="100"
+                    android:inputType="text"
+                    android:background="@android:color/transparent"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#0F172A" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="#F1F5F9"
+                android:backgroundTint="#E2E8F0"
+                android:padding="6dp"
+                android:layout_marginStart="4dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ALT. BASTÃO (m)"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:textColor="#64748B" />
+                <EditText
+                    android:id="@+id/editAlturaBastaoMapa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2.000"
+                    android:inputType="numberDecimal"
+                    android:background="@android:color/transparent"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#0F172A" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Input: Code -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#F1F5F9"
+            android:backgroundTint="#E2E8F0"
+            android:padding="6dp"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CÓDIGO / DESCRIÇÃO"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:textColor="#64748B" />
+            <AutoCompleteTextView
+                android:id="@+id/autoCompleteCodigoMapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Selecione feição..."
+                android:background="@android:color/transparent"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A" />
+        </LinearLayout>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnVoltarTela"
+                android:layout_width="wrap_content"
+                android:layout_height="45dp"
+                android:text="Sair"
+                android:textSize="12sp"
+                android:backgroundTint="#64748B"
+                app:icon="@android:drawable/ic_menu_revert"
+                app:iconPadding="4dp"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btnMedirSalvarMapa"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"
+                android:text="MEDIR E SALVAR"
+                android:backgroundTint="#1B5E20"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                app:icon="@android:drawable/ic_menu_save" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

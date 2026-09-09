@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/textTitleCoord"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Configurar Coordenadas"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/textTitleCoord"
+        app:layout_constraintBottom_toTopOf="@id/btnVoltarTela">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                app:cardCornerRadius="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DATUM / REFERÊNCIA" android:textStyle="bold" android:textSize="10sp" />
+                    <Spinner android:id="@+id/spinnerDatum" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/datums_disponiveis" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ZONA UTM" android:textStyle="bold" android:textSize="10sp" android:layout_marginTop="8dp"/>
+                    <Spinner android:id="@+id/spinnerZonaUtm" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/zonas_utm_brasil" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardTopografiaLocal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="4dp"
+                app:cardCornerRadius="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ORIGEM LOCAL (PTL)" android:textStyle="bold" android:textSize="10sp" />
+                    <EditText android:id="@+id/editPtlNorte" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Norte" android:inputType="numberDecimal" android:textSize="14sp" />
+                    <EditText android:id="@+id/editPtlEste" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Este" android:inputType="numberDecimal" android:textSize="14sp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnVoltarTela"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:text="Voltar"
+        android:textSize="9sp"
+        android:backgroundTint="#666666"
+        app:icon="@android:drawable/ic_menu_revert"
+        app:iconPadding="4dp"
+        app:iconSize="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Hidden consistency -->
+    <TextView android:id="@+id/textSubtitleCoord" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+    <androidx.cardview.widget.CardView android:id="@+id/cardZonaUtm" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

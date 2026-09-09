@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/txtTituloCadernetaObra" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+        <Button android:id="@+id/btnAbrirCodigos" style="@style/Widget.Topografia.Glass.Assistant" android:layout_width="wrap_content" android:layout_height="44dp" android:layout_marginEnd="4dp" android:text="CÓDIGOS" android:textSize="11sp" />
+        <Button android:id="@+id/btnImportarTxt" style="@style/Widget.Topografia.Glass.Neutral" android:layout_width="wrap_content" android:layout_height="44dp" android:layout_marginEnd="4dp" android:text="IMPORT" android:textSize="11sp" />
+        <Button android:id="@+id/btnConverterCadernetaTxt" style="@style/Widget.Topografia.Glass.Neutral" android:layout_width="wrap_content" android:layout_height="44dp" android:layout_marginEnd="4dp" android:text="EXPORT" android:textSize="11sp" />
+        <Button android:id="@+id/btnFecharCadernetaObra" style="@style/Widget.Topografia.Glass.Back" android:layout_width="wrap_content" android:layout_height="44dp" android:text="‹" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/txtResumoCadernetaObra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <ScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+            <TableLayout
+                android:id="@+id/tabelaCadernetaObra"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/surface_elevated" />
+        </ScrollView>
+    </HorizontalScrollView>
+</LinearLayout>

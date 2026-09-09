@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:padding="16dp">
+
+    <!-- Top Info Panel -->
+    <LinearLayout
+        android:id="@+id/panelLocacaoTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#1E293B"
+        android:padding="12dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PONTO ALVO (PROJETO)"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="#94A3B8" />
+            <Spinner
+                android:id="@+id/spinnerPontosLocacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#FFFFFF" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtStatusRtkLocacao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Aguardando..."
+            android:textColor="#22C55E"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginStart="12dp" />
+    </LinearLayout>
+
+    <!-- Stakeout Visualizer (Bullseye) -->
+    <RelativeLayout
+        android:id="@+id/stakeoutContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginVertical="24dp"
+        app:layout_constraintTop_toBottomOf="@id/panelLocacaoTop"
+        app:layout_constraintBottom_toTopOf="@id/cardDeltas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Outer Ring -->
+        <View
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:background="@android:drawable/presence_online"
+            android:backgroundTint="#334155"
+            android:layout_centerInParent="true"/>
+
+        <!-- Middle Ring -->
+        <View
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:background="@android:drawable/presence_online"
+            android:backgroundTint="#1E293B"
+            android:alpha="0.5"
+            android:layout_centerInParent="true"/>
+
+        <!-- Bullseye Center -->
+        <View
+            android:id="@+id/viewCentroAlvo"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:drawable/presence_online"
+            android:backgroundTint="#1E293B"
+            android:layout_centerInParent="true"/>
+
+        <!-- Rover Cursor (Moving) -->
+        <ImageView
+            android:id="@+id/imgIndicadorRover"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@android:drawable/ic_menu_compass"
+            app:tint="#EA580C"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
+
+    <!-- Data Panel -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardDeltas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#1E293B"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/btnVoltarTela">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DISTÂNCIA ATÉ O ALVO"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#94A3B8" />
+
+            <TextView
+                android:id="@+id/txtDistanciaAlvo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.000 m"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:rowCount="2">
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:id="@+id/txtRotuloDeltaN"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="IR PARA NORTE (ΔN)"
+                        android:textSize="10sp"
+                        android:textColor="#94A3B8" />
+                    <TextView
+                        android:id="@+id/txtDeltaNorte"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00m"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#E2E8F0" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:id="@+id/txtRotuloDeltaE"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="IR PARA ESTE (ΔE)"
+                        android:textSize="10sp"
+                        android:textColor="#94A3B8" />
+                    <TextView
+                        android:id="@+id/txtDeltaEste"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00m"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#E2E8F0" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:layout_marginTop="10dp">
+                    <TextView
+                        android:id="@+id/txtRotuloDeltaZ"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CORTE/ATERRO (ΔZ)"
+                        android:textSize="10sp"
+                        android:textColor="#94A3B8" />
+                    <TextView
+                        android:id="@+id/txtDeltaAltitude"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00m"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#E2E8F0" />
+                </LinearLayout>
+            </GridLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <Button
+        android:id="@+id/btnVoltarTela"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:text="Voltar"
+        android:textSize="10sp"
+        android:backgroundTint="#666666"
+        app:icon="@android:drawable/ic_menu_revert"
+        app:iconPadding="4dp"
+        app:iconSize="14dp"
+        android:paddingHorizontal="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

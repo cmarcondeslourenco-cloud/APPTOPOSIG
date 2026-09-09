@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp" android:background="#0B1220">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="REDE GEODÉSICA" android:textColor="#7DD3FC"
+        android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Partição independente da obra. Bases só entram por ação explícita do usuário."
+        android:textColor="#CBD5E1" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:text="PASTA / SUBPASTA"
+        android:textColor="#67E8F9" android:textStyle="bold" />
+    <Spinner android:id="@+id/spPastaRede" android:layout_width="match_parent"
+        android:layout_height="52dp" />
+    <EditText android:id="@+id/edtNomePastaRede" android:layout_width="match_parent"
+        android:layout_height="52dp" android:hint="Nome editável da nova pasta ou subpasta"
+        android:inputType="textCapSentences" />
+    <Button android:id="@+id/btnCriarPastaRede" android:layout_width="match_parent"
+        android:layout_height="48dp" android:text="CRIAR PASTA / SUBPASTA" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:text="BASES DA OBRA ATUAL"
+        android:textColor="#67E8F9" android:textStyle="bold" />
+    <Spinner android:id="@+id/spBaseRede" android:layout_width="match_parent"
+        android:layout_height="52dp" />
+    <Button android:id="@+id/btnAdicionarBaseRede" android:layout_width="match_parent"
+        android:layout_height="52dp" android:text="ADICIONAR BASE SELECIONADA À REDE" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:text="BASES JÁ CADASTRADAS NA REDE"
+        android:textColor="#67E8F9" android:textStyle="bold" />
+    <Spinner android:id="@+id/spBaseGlobalRede" android:layout_width="match_parent"
+        android:layout_height="52dp" />
+    <Button android:id="@+id/btnUsarBaseGlobal" android:layout_width="match_parent"
+        android:layout_height="52dp" android:text="COPIAR BASE SELECIONADA PARA ESTA OBRA" />
+    <Space android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" />
+    <Button android:id="@+id/btnFecharRede" android:layout_width="match_parent"
+        android:layout_height="52dp" android:text="VOLTAR" />
+</LinearLayout>
