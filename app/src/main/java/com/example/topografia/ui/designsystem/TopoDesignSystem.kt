@@ -2,51 +2,50 @@ package com.example.topografia.ui.designsystem
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
+/**
+ * Tokens visuais do TopSIG para operação em campo.
+ *
+ * A paleta privilegia contraste sob luz solar. Estados GNSS nunca devem ser
+ * comunicados somente por cor: os componentes também exibem rótulo e ícone.
+ */
 object TopoColors {
-    // Fundos Principais (Grafite Técnico & Instrumento Digital)
-    val Background = Color(0xFF15181C)
-    val BackgroundDarker = Color(0xFF0F1215)
-    val Surface = Color(0xFF1F242C)
-    val SurfaceRaised = Color(0xFF282F3A)
-    val SurfaceBorder = Color(0xFF333C48)
+    val Background = Color(0xFF0B1117)
+    val BackgroundDarker = Color(0xFF060A0E)
+    val Surface = Color(0xFF121B24)
+    val SurfaceRaised = Color(0xFF1B2935)
+    val SurfaceBorder = Color(0xFF35506A)
 
-    // Cores de Ação de Alta Visibilidade (Campo / Industrial)
-    val IndustrialAmber = Color(0xFFFFB900)
-    val IndustrialAmberHover = Color(0xFFFFA000)
-    val TechnicalBlue = Color(0xFF1E88E5)
-    val TechnicalCyan = Color(0xFF00E5FF)
+    val IndustrialAmber = Color(0xFFFFC400)
+    val IndustrialAmberHover = Color(0xFFFFA800)
+    val TechnicalBlue = Color(0xFF3BA7FF)
+    val TechnicalCyan = Color(0xFF20D3EE)
 
-    // Estados e Solução GNSS (Tríade: Cor + Ícone + Texto)
-    val RtkFix = Color(0xFF2E7D32)
-    val RtkFixLight = Color(0xFF4CAF50)
-    val RtkFloat = Color(0xFFF57C00)
-    val SingleDgps = Color(0xFF0288D1)
-    val NoFix = Color(0xFFD32F2F)
+    val RtkFix = Color(0xFF168D58)
+    val RtkFixLight = Color(0xFF21C77A)
+    val RtkFloat = Color(0xFFFF9F1C)
+    val SingleDgps = Color(0xFF3BA7FF)
+    val NoFix = Color(0xFFFF5A67)
 
-    // Textos de Alto Contraste para Luz Solar
-    val TextPrimary = Color(0xFFF5F7FA)
-    val TextSecondary = Color(0xFFB0BAC5)
-    val TextMuted = Color(0xFF7A8694)
+    val TextPrimary = Color(0xFFF5F8FB)
+    val TextSecondary = Color(0xFFB8C7D6)
+    val TextMuted = Color(0xFF8FA3B5)
     val TextOnAccent = Color(0xFF101317)
 }
 
 object TopoDimens {
-    val RadiusSmall = 4.dp
-    val RadiusMedium = 8.dp
-    val RadiusLarge = 12.dp
+    val RadiusSmall = 6.dp
+    val RadiusMedium = 12.dp
+    val RadiusLarge = 16.dp
 
     val BorderWidth = 1.dp
     val BorderWidthFocus = 2.dp
 
     val ToolButtonSize = 52.dp
-    // Controles laterais da tela operacional: 40% menores que o tamanho padrão.
-    val SideToolButtonSize = 31.dp
-    val SideToolIconSize = 18.dp
-    // Controles circulares da tela UnifiedMap: 40% menores que os 48 dp originais.
-    val SideMapButtonSize = 29.dp
-    val SideMapIconSize = 17.dp
+    val SideToolButtonSize = 34.dp
+    val SideToolIconSize = 19.dp
+    val SideMapButtonSize = 32.dp
+    val SideMapIconSize = 18.dp
     val ActionButtonHeight = 64.dp
     val TopBarHeight = 64.dp
     val BottomDockHeight = 78.dp
