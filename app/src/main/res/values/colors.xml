@@ -1,49 +1,48 @@
 <resources>
-    <!-- Topo Field Premium: Paleta técnica e robusta para campo -->
-    <color name="primary">#00BCD4</color> <!-- Ciano para ações operacionais -->
-    <color name="primary_variant">#0097A7</color>
-    <color name="on_primary">#08111C</color>
-    <color name="accent">#FFB300</color>
+    <!-- TopSIG: instrumento de campo, alto contraste e leitura sob luz solar -->
+    <color name="primary">#20D3EE</color>
+    <color name="primary_variant">#06A9C4</color>
+    <color name="on_primary">#041115</color>
+    <color name="accent">#FFC400</color>
 
-    <color name="assistant">#7E57C2</color> <!-- Violeta para IA -->
-    <color name="on_assistant">#FFFFFF</color>
-    <color name="assistant_primary">#6D65FF</color>
-    <color name="assistant_primary_dark">#4F49CE</color>
+    <color name="assistant">#A78BFA</color>
+    <color name="on_assistant">#0D071A</color>
+    <color name="assistant_primary">#A78BFA</color>
+    <color name="assistant_primary_dark">#7C5FD1</color>
 
-    <color name="background">#08111C</color> <!-- Azul-marinho muito escuro -->
-    <color name="surface">#121E2D</color> <!-- Grafite/Navy para cards -->
-    <color name="surface_variant">#1A2838</color>
-    <color name="surface_elevated">#17283A</color>
-    <color name="surface_border">#2B4258</color>
-    <color name="outline">#2B4258</color>
+    <color name="background">#0B1117</color>
+    <color name="surface">#121B24</color>
+    <color name="surface_variant">#17232E</color>
+    <color name="surface_elevated">#1B2935</color>
+    <color name="surface_border">#35506A</color>
+    <color name="outline">#4B6983</color>
 
-    <color name="glass_surface">#111E2C</color>
-    <color name="glass_surface_strong">#17283A</color>
-    <color name="glass_border">#2B4258</color>
-    <color name="glass_primary">#1E88E5</color>
-    <color name="glass_primary_dark">#1264AE</color>
-    <color name="glass_neutral">#213448</color>
+    <color name="glass_surface">#101A23</color>
+    <color name="glass_surface_strong">#192632</color>
+    <color name="glass_border">#35506A</color>
+    <color name="glass_primary">#20D3EE</color>
+    <color name="glass_primary_dark">#06A9C4</color>
+    <color name="glass_neutral">#20303E</color>
 
-    <color name="text_primary">#EAF2FF</color>
-    <color name="text_secondary">#AABCD0</color>
-    <color name="text_dark">#EAF2FF</color>
-    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_primary">#F5F8FB</color>
+    <color name="text_secondary">#B8C7D6</color>
+    <color name="text_dark">#F5F8FB</color>
+    <color name="text_on_primary">#041115</color>
 
-    <!-- Status RTK / Alertas -->
-    <color name="status_fix">#00E676</color> <!-- Verde/Ciano para FIX -->
-    <color name="status_float">#FFD740</color>
-    <color name="status_error">#FF5252</color>
-    <color name="status_success">#3DD6A1</color>
-    <color name="status_attention">#FFD166</color>
-    <color name="status_info">#69BCFF</color>
+    <!-- Estados não dependem apenas da cor: as telas mantêm texto e ícone. -->
+    <color name="status_fix">#21C77A</color>
+    <color name="status_float">#FF9F1C</color>
+    <color name="status_error">#FF5A67</color>
+    <color name="status_success">#21C77A</color>
+    <color name="status_attention">#FFC400</color>
+    <color name="status_info">#3BA7FF</color>
 
-    <color name="rtk_fix">#2E7D32</color>
-    <color name="rtk_float">#F9A825</color>
-    <color name="rtk_none">#C62828</color>
-    <color name="rtk_panel_bg">#0F172A</color>
+    <color name="rtk_fix">#168D58</color>
+    <color name="rtk_float">#C96F00</color>
+    <color name="rtk_none">#C93445</color>
+    <color name="rtk_panel_bg">#0B1117</color>
 
-    <color name="light_blue_gov">#006E78</color>
-
+    <color name="light_blue_gov">#078A9C</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 </resources>
